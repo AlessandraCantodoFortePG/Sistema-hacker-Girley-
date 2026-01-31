@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1" />
+    <title>SISTEMA HACKER DO GIRLEY</title>    
+    <style>
+      /* Ocultar funcionalidades de câmera e microfone */
+      [class*="camera"], [class*="microphone"], [class*="voice"], [class*="video"], [class*="audio"],
+      [id*="camera"], [id*="microphone"], [id*="voice"], [id*="video"], [id*="audio"],
+      button[title*="Camera"], button[title*="Microphone"], button[title*="Voz"], button[title*="Câmera"],
+      svg[class*="camera"], svg[class*="microphone"] {
+        display: none !important;
+      }
+    </style>
+    <script type="module" crossorigin src="/assets/index-CCg7xzLF.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-B-eCuocI.css">
+    <script src="/__manus__/debug-collector.js" defer></script>
+  </head>
+
+  <body>
+    <script id="manus-runtime">window.__MANUS_HOST_DEV__ = false;
+      // Desabilitar APIs de mídia
+      if (navigator.mediaDevices) {
+        navigator.mediaDevices.getUserMedia = function() {
+          return Promise.reject(new Error("Funcionalidade de mídia desabilitada."));
+        };
+      }
+      window.AudioContext = window.AudioContext || window.webkitAudioContext;
+      if (window.AudioContext) {
+        window.AudioContext = function() {
+          throw new Error("AudioContext desabilitado.");
+        };
+      }
+    </script>
+    <div id="root"></div>
+    <script
+      defer
+      src="https://manus-analytics.com/umami"
+      data-website-id="34d41243-81e5-4904-89c1-c83c16ce98d7"></script>
+  </body>
+
+</html>
